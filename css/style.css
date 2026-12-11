@@ -1600,11 +1600,11 @@ a:hover .circle-arrow i:last-child {
     transition: transform 0.5s var(--ease);
 }
 
-.platform-link:hover::before {
+.platform-link:is(:hover, :focus-visible, :active)::before {
     opacity: 1;
 }
 
-.platform-link:hover::after {
+.platform-link:is(:hover, :focus-visible, :active)::after {
     transform: scaleY(1);
 }
 
@@ -1616,30 +1616,25 @@ a:hover .circle-arrow i:last-child {
     transition: color 0.5s;
 }
 
-.platform-link:hover .pl-num {
+.platform-link:is(:hover, :focus-visible, :active) .pl-num {
     color: var(--brand);
 }
 
+/* Logos sempre coloridos: a pessoa reconhece o app dela pela cor (e no celular não existe hover) */
 .pl-logo {
     width: 2.5rem;
     height: 2.5rem;
     object-fit: contain;
-    filter: grayscale(1);
-    opacity: 0.7;
-    transition: filter 0.5s, opacity 0.5s;
 }
 
 .pl-logo--invert {
-    filter: grayscale(1) invert(1);
-}
-
-.platform-link:hover .pl-logo {
-    filter: none;
-    opacity: 1;
-}
-
-.platform-link:hover .pl-logo--invert {
     filter: invert(1);
+}
+
+/* Só a plataforma "Em breve" fica em cinza, para se diferenciar das que já funcionam */
+.platform-link.is-soon .pl-logo {
+    filter: grayscale(1);
+    opacity: 0.45;
 }
 
 .pl-name {
@@ -1658,11 +1653,11 @@ a:hover .circle-arrow i:last-child {
     transition: opacity 0.5s var(--ease);
 }
 
-.platform-link:hover .pl-cta {
+.platform-link:is(:hover, :focus-visible, :active) .pl-cta {
     opacity: 1;
 }
 
-.platform-link:hover .circle-arrow {
+.platform-link:is(:hover, :focus-visible, :active) .circle-arrow {
     background: var(--brand);
     border-color: var(--brand);
     color: var(--ink);

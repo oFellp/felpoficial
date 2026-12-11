@@ -226,6 +226,11 @@ document.querySelectorAll('.shelf').forEach(shelf => {
 });
 
 
+/* ---------- TOQUE NO CELULAR ---------- */
+// Sem isto o iPhone não mostra o estado de "pressionado" (:active), que dá o retorno visual do toque.
+document.addEventListener('touchstart', () => {}, { passive: true });
+
+
 /* ---------- PAUSA ANIMAÇÕES EM LOOP FORA DA TELA ---------- */
 // A esteira e o vinil giram sem parar; quando não estão visíveis, param para poupar o celular.
 if ('IntersectionObserver' in window) {

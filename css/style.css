@@ -1159,12 +1159,13 @@ body.is-loaded .hero-media {
     z-index: 1;
 }
 
-/* Texto à esquerda e capa à direita (o inverso dos álbuns, para variar o ritmo) */
+/* Texto à esquerda e capa à direita (o inverso dos álbuns, para variar o ritmo).
+   O texto fica alinhado à base da capa: assim "Participações" logo abaixo não fica solto. */
 .single {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: clamp(2.5rem, 6vw, 6rem);
-    align-items: center;
+    align-items: end;
 }
 
 .single-art {
@@ -1236,6 +1237,11 @@ body.is-loaded .hero-media {
 .feats {
     max-width: 36rem;
     margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+/* Sem a estante (comentada), "Participações" vem logo depois do single, mais perto */
+.singles-stage + .feats {
+    margin-top: clamp(2.5rem, 4vw, 3.5rem);
 }
 
 .feats-head {
@@ -1782,9 +1788,9 @@ a:hover .circle-arrow i:last-child {
 
 /* Assinatura gigante no fim da página */
 .footer-wordmark {
-    margin: clamp(2rem, 5vw, 4rem) 0 0;
-    /* corta só a perna do "p" na linha do rodapé; o topo do F fica livre */
-    clip-path: inset(-1em -1em 0 -1em);
+    margin: clamp(3rem, 7vw, 6rem) 0 0;
+    /* espaço embaixo para a perna do "p" aparecer inteira, sem encostar no rodapé */
+    padding-bottom: 0.32em;
     font-family: var(--script);
     font-size: clamp(9rem, 34vw, 32rem);
     line-height: 0.9;
@@ -1957,6 +1963,46 @@ a:hover .circle-arrow i:last-child {
         flex-direction: column;
         align-items: flex-start;
     }
+}
+
+
+/* Celular e telas de toque: menos efeitos pesados para a rolagem ficar lisa */
+@media (max-width: 700px), (hover: none) {
+
+    /* o grão é uma camada do tamanho da tela por cima de tudo: pesa muito na rolagem */
+    .grain {
+        display: none;
+    }
+
+    /* entrada do hero mais curta e leve */
+    .hero-media {
+        transform: scale(1.04);
+        transition-duration: 1.4s;
+    }
+
+    /* sem parallax no celular (o JS também desliga), então não precisa de camada extra */
+    .hero-media img,
+    .history-photo img {
+        will-change: auto;
+    }
+
+    /* animações de entrada mais curtas e com menos deslocamento */
+    .js .reveal {
+        transform: translateY(20px);
+        transition: opacity 0.7s var(--ease), transform 0.8s var(--ease);
+        transition-delay: var(--d, 0s);
+    }
+
+    .history-photo figcaption {
+        background: rgba(11, 9, 9, 0.8);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+/* Animações em loop (esteira, vinil) pausam quando saem da tela */
+.is-paused {
+    animation-play-state: paused !important;
 }
 
 

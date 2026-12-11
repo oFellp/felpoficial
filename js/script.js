@@ -51,7 +51,9 @@ function onScrollHeader() {
 
 
 /* ---------- PARALLAX (imagens com data-parallax) ---------- */
-const parallaxItems = reduceMotion ? [] : [...document.querySelectorAll('[data-parallax]')];
+// Desligado no celular/telas de toque: lá a rolagem é feita fora do JS e o parallax fica "atrasado" e trava
+const lightMode = window.matchMedia('(max-width: 700px), (hover: none)').matches;
+const parallaxItems = reduceMotion || lightMode ? [] : [...document.querySelectorAll('[data-parallax]')];
 
 function onScrollParallax() {
   const vh = window.innerHeight;
@@ -164,10 +166,10 @@ if ('IntersectionObserver' in window && !reduceMotion) {
   const first = items.find(i => i.classList.contains('is-active')) || items[0];
   player.querySelector('.video-facade')?.addEventListener('click', () => play(first));
 
-  // Lista: troca o vídeo e já toca (a pessoa clicou para assistir)
+  // Lista: troca para a miniatura do clipe escolhido (só toca quando a pessoa der play)
   items.forEach(item => item.addEventListener('click', () => {
-    if (item.classList.contains('is-active') && player.querySelector('iframe')) return;
-    select(item, true);
+    if (item.classList.contains('is-active')) return;
+    select(item, false);
   }));
 
   // Botões "Assistir ao clipe" em outras seções: descem até o player e tocam o clipe
@@ -222,6 +224,16 @@ document.querySelectorAll('.shelf').forEach(shelf => {
     });
   });
 });
+
+
+/* ---------- PAUSA ANIMAÇÕES EM LOOP FORA DA TELA ---------- */
+// A esteira e o vinil giram sem parar; quando não estão visíveis, param para poupar o celular.
+if ('IntersectionObserver' in window) {
+  const loopObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => entry.target.classList.toggle('is-paused', !entry.isIntersecting));
+  });
+  document.querySelectorAll('.marquee-track, .album-vinyl span').forEach(el => loopObserver.observe(el));
+}
 
 
 /* ---------- SEM ARRASTAR IMAGENS E A ESTEIRA ---------- */

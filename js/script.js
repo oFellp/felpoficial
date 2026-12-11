@@ -61,8 +61,10 @@ function onScrollParallax() {
     const speed = parseFloat(el.dataset.parallax);
     // Hero: move só conforme a rolagem (parado no topo da página).
     // Demais: distância do centro do elemento ao centro da tela.
+    // (usa a rolagem da página, não a posição da imagem: na entrada o hero está ampliado
+    // e a posição dele enganaria o cálculo, abrindo uma faixa preta no topo)
     const offset = el.closest('.hero')
-      ? -rect.top * speed
+      ? Math.max(window.scrollY, 0) * speed
       : (rect.top + rect.height / 2 - vh / 2) * -speed;
     el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
   });
@@ -101,42 +103,103 @@ if ('IntersectionObserver' in window && !reduceMotion) {
 }
 
 
-/* ---------- CLIPE: carrega o YouTube só quando clicar no play ---------- */
-// Até o clique é só uma imagem: o player do YouTube (~1 MB) não pesa na abertura do site.
-document.querySelectorAll('.video-facade').forEach(btn => {
-  btn.addEventListener('click', () => {
+/* ---------- CLIPES: player + lista ---------- */
+// Até o play é só uma imagem: o player do YouTube (~1 MB) não pesa na abertura do site.
+(function clips() {
+  const player = document.querySelector('#clip-player');
+  if (!player) return;
+  const items = [...document.querySelectorAll('.clip-item')];
+  const caption = {
+    eyebrow: document.querySelector('[data-clip-eyebrow]'),
+    title: document.querySelector('[data-clip-title]'),
+    link: document.querySelector('[data-clip-link]'),
+    linkLabel: document.querySelector('[data-clip-link-label]'),
+  };
+
+  const titleText = item => item.querySelector('.clip-item-title').textContent.trim();
+
+  // Troca a imagem do player pelo vídeo do YouTube, já tocando
+  function play(item) {
     const params = new URLSearchParams({ autoplay: '1', rel: '0', playsinline: '1' });
-    if (btn.dataset.list) params.set('list', btn.dataset.list);
+    if (item.dataset.list) params.set('list', item.dataset.list);
 
     const iframe = document.createElement('iframe');
-    iframe.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.video}?${params}`;
-    iframe.title = btn.getAttribute('aria-label');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${item.dataset.video}?${params}`;
+    iframe.title = `Clipe oficial de ${titleText(item)}`;
     iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
     iframe.allowFullscreen = true;
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.replaceChildren(iframe);
+  }
 
-    btn.replaceWith(iframe);
-    iframe.focus();
+  // Monta a imagem com o botão de play para o clipe escolhido
+  function facade(item) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'video-facade' + ('letterbox' in item.dataset ? ' is-letterbox' : '');
+    btn.setAttribute('aria-label', `Assistir ao clipe oficial de ${titleText(item)}`);
+    btn.innerHTML = `<img src="${item.dataset.thumb}" width="1280" height="720" decoding="async" alt="">
+      <span class="video-play" aria-hidden="true">
+        <span class="video-play-icon"><i class="bi bi-play-fill"><svg><use href="#bi-play-fill"/></svg></i></span>
+        <span class="video-play-label">Assistir ao clipe</span>
+      </span>`;
+    btn.addEventListener('click', () => play(item));
+    player.replaceChildren(btn);
+  }
+
+  function select(item, autoplay) {
+    items.forEach(other => {
+      const active = other === item;
+      other.classList.toggle('is-active', active);
+      other.setAttribute('aria-pressed', String(active));
+    });
+    caption.eyebrow.textContent = item.querySelector('.clip-item-meta').textContent;
+    caption.title.innerHTML = item.querySelector('.clip-item-title').innerHTML;
+    caption.link.href = item.dataset.link;
+    caption.linkLabel.textContent = item.dataset.linkLabel;
+    autoplay ? play(item) : facade(item);
+  }
+
+  // Player inicial (já está no HTML): o play toca o clipe ativo
+  const first = items.find(i => i.classList.contains('is-active')) || items[0];
+  player.querySelector('.video-facade')?.addEventListener('click', () => play(first));
+
+  // Lista: troca o vídeo e já toca (a pessoa clicou para assistir)
+  items.forEach(item => item.addEventListener('click', () => {
+    if (item.classList.contains('is-active') && player.querySelector('iframe')) return;
+    select(item, true);
+  }));
+
+  // Botões "Assistir ao clipe" em outras seções: descem até o player e tocam o clipe
+  document.querySelectorAll('[data-play-clip]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      const item = items.find(i => i.dataset.video === btn.dataset.playClip);
+      if (!item) return;
+      e.preventDefault();
+      select(item, true);
+      player.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    });
   });
-});
+})();
 
 
-/* ---------- ESTANTE DE ÁLBUNS ---------- */
-// Clicar numa capa da estante mostra aquele álbum no palco e esconde o anterior.
-(function shelf() {
-  const items = document.querySelectorAll('.shelf-item');
-  const stage = document.querySelector('.albums-stage');
+/* ---------- ESTANTES (ÁLBUNS E SINGLES) ---------- */
+// Clicar numa capa da estante mostra aquele lançamento no palco da mesma seção e esconde o anterior.
+document.querySelectorAll('.shelf').forEach(shelf => {
+  const section = shelf.closest('section');
+  const items = shelf.querySelectorAll('.shelf-item');
+  const stage = section && section.querySelector('.albums-stage, [data-stage]');
   if (!items.length || !stage) return;
 
   items.forEach(item => {
     item.addEventListener('click', () => {
-      const target = document.getElementById(item.dataset.album);
+      const target = document.getElementById(item.dataset.target || item.dataset.album);
       if (!target || item.classList.contains('is-active')) return;
 
-      // Troca o álbum em destaque
-      stage.querySelectorAll('.album').forEach(album => {
-        album.hidden = true;
-        album.classList.remove('is-active', 'is-entering');
+      // Troca o lançamento em destaque
+      stage.querySelectorAll(':scope > article').forEach(panel => {
+        panel.hidden = true;
+        panel.classList.remove('is-active', 'is-entering');
       });
       target.hidden = false;
       target.classList.add('is-active', 'is-entering');
@@ -150,22 +213,27 @@ document.querySelectorAll('.video-facade').forEach(btn => {
         other.setAttribute('aria-pressed', String(active));
       });
 
-      // Volta ao topo da seção, com o título "Álbuns" visível, se ele saiu da tela
-      const head = document.querySelector('#albuns .section-head') || stage;
+      // Volta ao topo da seção, com o título visível, se ele saiu da tela
+      const head = section.querySelector('.section-head') || stage;
       const headTop = head.getBoundingClientRect().top;
       if (headTop < 0 || stage.getBoundingClientRect().top > window.innerHeight * 0.5) {
         head.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
       }
     });
   });
-})();
+});
 
 
 /* ---------- SEM ARRASTAR IMAGENS E A ESTEIRA ---------- */
-// O CSS já bloqueia no Chrome/Safari; isto cobre o Firefox.
+// Bloqueia também links que têm imagem dentro (capa do single, logos, estante):
+// ao arrastar a imagem de um link, o navegador arrasta o link inteiro.
 document.addEventListener('dragstart', e => {
   const el = e.target.nodeType === 1 ? e.target : e.target.parentElement;
-  if (el && (el.nodeName === 'IMG' || el.closest('.marquee'))) e.preventDefault();
+  if (!el) return;
+  const link = el.closest('a');
+  if (el.nodeName === 'IMG' || (link && link.querySelector('img')) || el.closest('.marquee')) {
+    e.preventDefault();
+  }
 });
 
 

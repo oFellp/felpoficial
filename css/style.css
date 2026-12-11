@@ -80,6 +80,11 @@ img {
     user-select: none;
 }
 
+/* links com imagem dentro (capa do single, logos) também não arrastam */
+a:has(img) {
+    -webkit-user-drag: none;
+}
+
 a {
     color: inherit;
     text-decoration: none;
@@ -379,8 +384,11 @@ body.menu-open .menu {
     align-items: baseline;
     gap: 1.25rem;
     font-family: var(--serif);
-    font-size: clamp(2.75rem, 8.5vw, 7rem);
+    /* acompanha a largura e a altura da tela, para os 7 itens caberem sem rolar */
+    font-size: clamp(2.25rem, min(11vw, calc((100svh - 14rem) / 8.2)), 7rem);
     line-height: 1.05;
+    /* espaço para a perna do "g" e do "p" não ser cortada pela caixa do item */
+    padding-bottom: 0.12em;
     transform: translateY(110%);
     transition: transform 0.9s var(--ease), color 0.4s;
 }
@@ -1001,17 +1009,19 @@ body.is-loaded .hero-media {
    VÁRIOS ÁLBUNS: PALCO + ESTANTE
    ========================================================= */
 
-.albums .section-head {
+.section-head {
     scroll-margin-top: 6rem;
 }
 
 /* Álbum que não está em destaque fica escondido */
-.album[hidden] {
+.album[hidden],
+.single[hidden] {
     display: none;
 }
 
 /* Entrada suave quando troca o álbum em destaque */
-.album.is-entering {
+.album.is-entering,
+.single.is-entering {
     animation: album-in 0.8s var(--ease);
 }
 
@@ -1125,6 +1135,171 @@ body.is-loaded .hero-media {
 
 
 /* =========================================================
+   SINGLES
+   ========================================================= */
+.singles {
+    overflow: hidden;
+    background: var(--night-2);
+}
+
+/* Brilho quente atrás da capa */
+.singles::before {
+    content: "";
+    position: absolute;
+    top: 10%;
+    right: -15%;
+    width: 70%;
+    height: 80%;
+    background: radial-gradient(ellipse at center, rgba(242, 107, 45, 0.14), transparent 65%);
+    pointer-events: none;
+}
+
+.singles .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Texto à esquerda e capa à direita (o inverso dos álbuns, para variar o ritmo) */
+.single {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+}
+
+.single-art {
+    position: relative;
+    display: block;
+    order: 2;
+    width: min(100%, 520px);
+    justify-self: end;
+    aspect-ratio: 800 / 859;
+    overflow: hidden;
+    border-radius: 2px;
+    box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.85);
+}
+
+.single-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s var(--ease);
+}
+
+.single-art:hover img {
+    transform: scale(1.04);
+}
+
+.single-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    background: var(--sunset);
+    color: var(--night);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.single-title {
+    margin: 0.9rem 0 0.35rem;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(2.5rem, 4.4vw, 4.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.single-title em {
+    color: var(--sunset);
+}
+
+.single-feat {
+    margin: 0 0 1.5rem;
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--muted);
+}
+
+.single-text {
+    max-width: 30rem;
+    margin: 0;
+    color: var(--body-text);
+}
+
+/* Participações em músicas de outros artistas */
+.feats {
+    max-width: 36rem;
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.feats-head {
+    margin: 0 0 0.5rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.feat-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    border-block: 1px solid var(--line);
+}
+
+.feat-item img {
+    width: 3.5rem;
+    height: 3.5rem;
+    flex: none;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+.feat-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+}
+
+.feat-title {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    line-height: 1.2;
+    transition: color 0.4s var(--ease);
+}
+
+.feat-meta {
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.feat-item .circle-arrow {
+    margin-left: auto;
+}
+
+.feat-item:hover .feat-title {
+    color: var(--sunset);
+}
+
+.feat-item:hover .circle-arrow {
+    border-color: var(--sunset);
+    color: var(--sunset);
+}
+
+
+/* =========================================================
    CLIPE
    ========================================================= */
 .video {
@@ -1152,11 +1327,15 @@ body.is-loaded .hero-media {
     cursor: pointer;
 }
 
-/* A miniatura do YouTube vem com faixas pretas: ampliar um pouco esconde as faixas */
 .video-facade img {
     object-fit: cover;
-    transform: scale(1.22);
     transition: transform 1.2s var(--ease);
+}
+
+/* Miniaturas que vêm com faixas pretas (ex.: Intro): ampliar um pouco esconde as faixas */
+.video-facade.is-letterbox img,
+.clip-thumb.is-letterbox img {
+    transform: scale(1.22);
 }
 
 /* Escurece a base para o botão "Assistir" aparecer */
@@ -1203,6 +1382,10 @@ body.is-loaded .hero-media {
 }
 
 .video-facade:hover img {
+    transform: scale(1.04);
+}
+
+.video-facade.is-letterbox:hover img {
     transform: scale(1.26);
 }
 
@@ -1228,6 +1411,101 @@ body.is-loaded .hero-media {
 }
 
 .video-title em {
+    color: var(--sunset);
+}
+
+/* Lista de clipes: clicar troca o vídeo do player */
+.clip-list {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.clip-list-head {
+    margin: 0 0 0.85rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.clip-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.clip-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
+}
+
+.clip-item:hover {
+    border-color: rgba(243, 235, 225, 0.3);
+}
+
+.clip-item.is-active {
+    border-color: var(--sunset);
+    background: rgba(242, 107, 45, 0.06);
+}
+
+.clip-thumb {
+    position: relative;
+    flex: none;
+    width: 8.5rem;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--night-3);
+}
+
+.clip-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.clip-item-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
+}
+
+.clip-item-title {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    line-height: 1.2;
+    transition: color 0.4s var(--ease);
+}
+
+.clip-item-title em {
+    color: var(--muted);
+}
+
+.clip-item-meta {
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.clip-item.is-active .clip-item-title,
+.clip-item:hover .clip-item-title {
     color: var(--sunset);
 }
 
@@ -1559,6 +1837,17 @@ a:hover .circle-arrow i:last-child {
         width: min(68%, 440px);
     }
 
+    /* Singles: capa em cima, texto embaixo */
+    .single {
+        grid-template-columns: 1fr;
+    }
+
+    .single-art {
+        order: 0;
+        justify-self: start;
+        width: min(100%, 440px);
+    }
+
     .platform-list {
         grid-template-columns: 1fr;
     }
@@ -1578,8 +1867,9 @@ a:hover .circle-arrow i:last-child {
         grid-column: 1 / -1;
     }
 
+    /* Corte vertical da foto: puxa um pouco para a direita, onde está o rosto */
     .hero-media img {
-        object-position: center 30%;
+        object-position: 60% center;
     }
 
     .hero-content {

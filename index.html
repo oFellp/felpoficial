@@ -29,10 +29,10 @@
     <script>document.documentElement.classList.add('js');</script>
 
     <!-- Carrega primeiro a imagem do hero (a primeira coisa que aparece) -->
-    <link rel="preload" as="image" href="img/home/hero-mobile.jpg" media="(max-width: 700px)">
-    <link rel="preload" as="image" media="(min-width: 701px)" href="img/albuns/inicio-meio-fim.jpg"
-        imagesrcset="img/albuns/inicio-meio-fim-960.jpg 960w, img/albuns/inicio-meio-fim.jpg 1672w"
-        imagesizes="100vw">
+    <link rel="preload" as="image" media="(max-width: 700px)" href="img/home/hero-m-635.jpg"
+        imagesrcset="img/home/hero-m-480.jpg 480w, img/home/hero-m-635.jpg 635w" imagesizes="100vw">
+    <link rel="preload" as="image" media="(min-width: 701px)" href="img/home/hero-1672.jpg"
+        imagesrcset="img/home/hero-1280.jpg 1280w, img/home/hero-1672.jpg 1672w" imagesizes="100vw">
 
     <!-- FONTES -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,10 +87,11 @@
             <ol class="menu-links">
                 <li style="--i:0"><a href="#home"><span class="menu-num">01</span>Início</a></li>
                 <li style="--i:1"><a href="#history"><span class="menu-num">02</span>História</a></li>
-                <li style="--i:2"><a href="#albuns"><span class="menu-num">03</span>Álbuns</a></li>
-                <li style="--i:3"><a href="#clipe"><span class="menu-num">04</span>Clipe</a></li>
-                <li style="--i:4"><a href="#plataformas"><span class="menu-num">05</span>Plataformas</a></li>
-                <li style="--i:5"><a href="#contato"><span class="menu-num">06</span>Contato</a></li>
+                <li style="--i:2"><a href="#singles"><span class="menu-num">03</span>Singles</a></li>
+                <li style="--i:3"><a href="#albuns"><span class="menu-num">04</span>Álbuns</a></li>
+                <li style="--i:4"><a href="#clipe"><span class="menu-num">05</span>Clipe</a></li>
+                <li style="--i:5"><a href="#plataformas"><span class="menu-num">06</span>Plataformas</a></li>
+                <li style="--i:6"><a href="#contato"><span class="menu-num">07</span>Contato</a></li>
             </ol>
 
             <div class="menu-footer">
@@ -114,11 +115,12 @@
         <section id="home" class="hero">
             <div class="hero-media">
                 <picture>
-                    <source media="(max-width: 700px)" srcset="img/home/hero-mobile.jpg" width="1349" height="1114">
-                    <img src="img/albuns/inicio-meio-fim.jpg"
-                        srcset="img/albuns/inicio-meio-fim-960.jpg 960w, img/albuns/inicio-meio-fim.jpg 1672w"
-                        sizes="100vw" width="1672" height="940" fetchpriority="high" data-parallax="0.25"
-                        alt="Felp em silhueta diante do pôr do sol, capa do álbum Início, Meio & Fim">
+                    <!-- Mesma foto nos dois: no celular vai um corte vertical dela, mais leve e centrado no Felp -->
+                    <source media="(max-width: 700px)" srcset="img/home/hero-m-480.jpg 480w, img/home/hero-m-635.jpg 635w"
+                        sizes="100vw" width="635" height="941">
+                    <img src="img/home/hero-1672.jpg" srcset="img/home/hero-1280.jpg 1280w, img/home/hero-1672.jpg 1672w"
+                        sizes="100vw" width="1672" height="941" fetchpriority="high" data-parallax="0.25"
+                        alt="Felp em silhueta tocando violão no alto de um prédio, com a cidade e o pôr do sol ao fundo">
                 </picture>
             </div>
 
@@ -130,20 +132,20 @@
                 </h1>
 
                 <div class="hero-aside">
-                    <p class="eyebrow">Novo álbum · R&amp;B · Osasco, SP</p>
-                    <p class="hero-album">Início, Meio &amp; Fim</p>
-                    <a href="#plataformas" class="btn">Ouvir agora <i class="bi bi-arrow-down-right"><svg><use href="#bi-arrow-down-right"/></svg></i></a>
+                    <p class="eyebrow">Novo single · R&amp;B · Osasco, SP</p>
+                    <p class="hero-album">Sei Que Cê Sente</p>
+                    <a href="#singles" class="btn">Ouvir agora <i class="bi bi-arrow-down-right"><svg><use href="#bi-arrow-down-right"/></svg></i></a>
                 </div>
             </div>
         </section>
 
         <!-- ================= LETREIRO ================= -->
-        <a href="#plataformas" class="marquee" aria-label="Novo álbum Início, Meio & Fim disponível em todas as plataformas">
-            <div class="marquee-track" aria-hidden="true">
-                <span>Início, Meio &amp; Fim <i>✦</i> Novo álbum <i>✦</i> Disponível em todas as plataformas <i>✦</i></span>
-                <span>Início, Meio &amp; Fim <i>✦</i> Novo álbum <i>✦</i> Disponível em todas as plataformas <i>✦</i></span>
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <span>Sei Que Cê Sente <i>✦</i> Novo single <i>✦</i> Início, Meio &amp; Fim <i>✦</i> Disponível em todas as plataformas <i>✦</i></span>
+                <span>Sei Que Cê Sente <i>✦</i> Novo single <i>✦</i> Início, Meio &amp; Fim <i>✦</i> Disponível em todas as plataformas <i>✦</i></span>
             </div>
-        </a>
+        </div>
 
         <!-- ================= HISTÓRIA ================= -->
         <section id="history" class="section history">
@@ -155,8 +157,8 @@
 
                 <div class="history-grid">
                     <figure class="history-photo reveal">
-                        <img src="img/history/felp-flores.jpg" width="1000" height="1206" loading="lazy"
-                            decoding="async" data-parallax="-0.06" alt="Felp sentado segurando um buquê de flores">
+                        <img src="img/history/felp-violao.jpg" width="1000" height="1122" loading="lazy"
+                            decoding="async" data-parallax="-0.06" alt="Felp de regata marrom com um violão, sob a luz do sol">
                         <figcaption>Osasco · SP</figcaption>
                     </figure>
 
@@ -172,7 +174,7 @@
                                 as pessoas por meio da sua arte.
                             </p>
                             <p class="reveal" style="--d:.2s">
-                                Seu novo álbum, <strong>Início, Meio &amp; Fim</strong>, mais do que transmitir música,
+                                Seu álbum, <strong>Início, Meio &amp; Fim</strong>, mais do que transmitir música,
                                 acima de tudo conta uma história, que você já pode conferir em todas as plataformas
                                 digitais.
                             </p>
@@ -191,10 +193,148 @@
                             </div>
                             <div class="reveal" style="--d:.3s">
                                 <dt>Último lançamento</dt>
-                                <dd>Início, Meio &amp; Fim</dd>
+                                <dd>Sei Que Cê Sente</dd>
                             </div>
                         </dl>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SINGLES ================= -->
+        <section id="singles" class="section singles">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-index">(02)</span>
+                    <span>Lançamentos avulsos</span>
+                </div>
+
+                <h2 class="section-title reveal">Singles</h2>
+
+                <!-- Palco: o single em destaque -->
+                <div class="singles-stage" data-stage>
+
+                <!-- Single: Sei Que Cê Sente -->
+                <article class="single is-active" id="single-sei-que-ce-sente">
+                    <a href="https://open.spotify.com/track/5YwN56S1QQnScLBZr9EoFI" class="single-art reveal"
+                        target="_blank" rel="noopener" aria-label="Ouvir Sei Que Cê Sente no Spotify, abre em outra aba">
+                        <img src="img/singles/sei-que-ce-sente.jpg" width="800" height="859" loading="lazy"
+                            decoding="async" alt="Capa do single Sei Que Cê Sente">
+                        <span class="single-badge">Novo single</span>
+                    </a>
+
+                    <div class="single-info">
+                        <p class="eyebrow reveal">Single · Novembro de 2026</p>
+                        <h3 class="single-title reveal">Sei Que <em>Cê</em> Sente</h3>
+                        <p class="single-feat reveal">feat. Damyy</p>
+                        <p class="single-text reveal">O lançamento mais recente do Felp, fora dos álbuns. Já está
+                            em todas as plataformas e tem clipe oficial no YouTube.</p>
+
+                        <div class="album-links reveal">
+                            <a href="https://open.spotify.com/track/5YwN56S1QQnScLBZr9EoFI" class="btn"
+                                target="_blank" rel="noopener"><i class="bi bi-spotify"><svg><use href="#bi-spotify"/></svg></i> Spotify</a>
+                            <a href="#clipe" class="btn btn-ghost" data-play-clip="7rGM6asB2VA"><i
+                                    class="bi bi-play-fill"><svg><use href="#bi-play-fill"/></svg></i> Assistir ao clipe</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Single de exemplo 2 -->
+                <article class="single" id="single-exemplo-2" hidden>
+                    <a href="#singles" class="single-art reveal" aria-label="Ouvir Single Exemplo 2 no Spotify">
+                        <img src="img/albuns/exemplo-3.jpg" width="800" height="800" loading="lazy"
+                            decoding="async" alt="Capa do Single Exemplo 2">
+                    </a>
+
+                    <div class="single-info">
+                        <p class="eyebrow reveal">Single · Exemplo</p>
+                        <h3 class="single-title reveal">Single <em>Exemplo</em> 2</h3>
+                        <p class="single-feat reveal">feat. Artista Convidado</p>
+                        <p class="single-text reveal">Texto de exemplo: uma frase curta sobre a música, quando saiu
+                            ou o que ela significa para o Felp.</p>
+
+                        <div class="album-links reveal">
+                            <a href="#singles" class="btn"><i class="bi bi-spotify"><svg><use href="#bi-spotify"/></svg></i> Spotify</a>
+                            <a href="#singles" class="btn btn-ghost"><i class="bi bi-youtube"><svg><use href="#bi-youtube"/></svg></i> YouTube</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Single de exemplo 3 -->
+                <article class="single" id="single-exemplo-3" hidden>
+                    <a href="#singles" class="single-art reveal" aria-label="Ouvir Single Exemplo 3 no Spotify">
+                        <img src="img/albuns/exemplo-1.jpg" width="800" height="800" loading="lazy"
+                            decoding="async" alt="Capa do Single Exemplo 3">
+                    </a>
+
+                    <div class="single-info">
+                        <p class="eyebrow reveal">Single · Exemplo</p>
+                        <h3 class="single-title reveal">Single <em>Exemplo</em> 3</h3>
+                        <p class="single-text reveal">Texto de exemplo: uma frase curta sobre a música, quando saiu
+                            ou o que ela significa para o Felp.</p>
+
+                        <div class="album-links reveal">
+                            <a href="#singles" class="btn"><i class="bi bi-spotify"><svg><use href="#bi-spotify"/></svg></i> Spotify</a>
+                        </div>
+                    </div>
+                </article>
+
+                </div>
+
+                <!-- Estante: todos os singles (clicar numa capa troca o single em destaque) -->
+                <div class="shelf reveal">
+                    <div class="shelf-head">
+                        <p class="eyebrow">Todos os singles</p>
+                        <p class="shelf-hint">Toque numa capa para ver o single</p>
+                    </div>
+                    <ul class="shelf-list">
+                        <li>
+                            <button type="button" class="shelf-item is-active" data-target="single-sei-que-ce-sente"
+                                aria-pressed="true">
+                                <span class="shelf-cover">
+                                    <span class="shelf-vinyl" aria-hidden="true"></span>
+                                    <img src="img/singles/sei-que-ce-sente.jpg" alt="" loading="lazy" decoding="async">
+                                </span>
+                                <span class="shelf-title">Sei Que Cê Sente</span>
+                                <span class="shelf-meta">Single · 2026</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="shelf-item" data-target="single-exemplo-2" aria-pressed="false">
+                                <span class="shelf-cover">
+                                    <span class="shelf-vinyl" aria-hidden="true"></span>
+                                    <img src="img/albuns/exemplo-3.jpg" alt="" loading="lazy" decoding="async">
+                                </span>
+                                <span class="shelf-title">Single Exemplo 2</span>
+                                <span class="shelf-meta">Single · Exemplo</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="shelf-item" data-target="single-exemplo-3" aria-pressed="false">
+                                <span class="shelf-cover">
+                                    <span class="shelf-vinyl" aria-hidden="true"></span>
+                                    <img src="img/albuns/exemplo-1.jpg" alt="" loading="lazy" decoding="async">
+                                </span>
+                                <span class="shelf-title">Single Exemplo 3</span>
+                                <span class="shelf-meta">Single · Exemplo</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Participações em músicas de outros artistas -->
+                <div class="feats reveal">
+                    <p class="feats-head">Participações</p>
+                    <a href="https://open.spotify.com/track/7HT8E8C1nPTHALnB1xsyT5" class="feat-item"
+                        target="_blank" rel="noopener" aria-label="Ouvir Inside the Sound, de Aschi com Felp, no Spotify, abre em outra aba">
+                        <img src="img/singles/inside-the-sound.jpg" width="400" height="400" loading="lazy"
+                            decoding="async" alt="">
+                        <span class="feat-text">
+                            <span class="feat-title">Inside the Sound</span>
+                            <span class="feat-meta">Aschi feat. Felp · 2026</span>
+                        </span>
+                        <span class="circle-arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"><svg><use href="#bi-arrow-up-right"/></svg></i><i class="bi bi-arrow-up-right"><svg><use href="#bi-arrow-up-right"/></svg></i></span>
+                    </a>
                 </div>
             </div>
         </section>
@@ -203,11 +343,11 @@
         <section id="albuns" class="section albums">
             <div class="container">
                 <div class="section-head reveal">
-                    <span class="section-index">(02)</span>
+                    <span class="section-index">(03)</span>
                     <span>Discografia</span>
                 </div>
 
-                <h2 class="section-title reveal">Álbuns</h2>
+                <h2 class="section-title reveal">Álbum</h2>
 
                 <!-- Palco: o álbum em destaque -->
                 <div class="albums-stage">
@@ -491,18 +631,17 @@
         <section id="clipe" class="section clip">
             <div class="container">
                 <div class="section-head reveal">
-                    <span class="section-index">(03)</span>
-                    <span>Clipe oficial</span>
+                    <span class="section-index">(04)</span>
+                    <span>Clipes oficiais</span>
                 </div>
 
                 <h2 class="section-title reveal">Assista</h2>
 
-                <!-- O vídeo só carrega do YouTube quando a pessoa clica no play (deixa o site leve) -->
-                <div class="video reveal">
-                    <button type="button" class="video-facade" data-video="6uNOgTUTmpA"
-                        data-list="PLcg01xO2JGVzX06rP9KmuHeTxNPzrhW3v"
-                        aria-label="Assistir ao clipe oficial de Intro (Início, Meio & Fim)">
-                        <img src="https://i.ytimg.com/vi/6uNOgTUTmpA/maxresdefault.jpg" width="1280" height="720"
+                <!-- Player: o vídeo só carrega do YouTube quando a pessoa clica no play (deixa o site leve) -->
+                <div class="video reveal" id="clip-player">
+                    <button type="button" class="video-facade" data-video="7rGM6asB2VA"
+                        aria-label="Assistir ao clipe oficial de Sei Que Cê Sente">
+                        <img src="https://i.ytimg.com/vi/7rGM6asB2VA/maxresdefault.jpg" width="1280" height="720"
                             loading="lazy" decoding="async" alt="">
                         <span class="video-play" aria-hidden="true">
                             <span class="video-play-icon"><i class="bi bi-play-fill"><svg><use href="#bi-play-fill"/></svg></i></span>
@@ -513,12 +652,52 @@
 
                 <div class="video-caption reveal">
                     <div>
-                        <p class="eyebrow">Clipe oficial</p>
-                        <h3 class="video-title">Intro <em>(Início, Meio &amp; Fim)</em></h3>
+                        <p class="eyebrow" data-clip-eyebrow>Single · 2026</p>
+                        <h3 class="video-title" data-clip-title>Sei Que Cê Sente <em>feat. Damyy</em></h3>
                     </div>
-                    <a href="https://www.youtube.com/playlist?list=PLcg01xO2JGVzX06rP9KmuHeTxNPzrhW3v"
-                        class="btn btn-ghost" target="_blank" rel="noopener"><i class="bi bi-youtube"><svg><use href="#bi-youtube"/></svg></i> Álbum
-                        completo no YouTube</a>
+                    <a href="https://www.youtube.com/watch?v=7rGM6asB2VA" class="btn btn-ghost" target="_blank"
+                        rel="noopener" data-clip-link><i class="bi bi-youtube"><svg><use href="#bi-youtube"/></svg></i>
+                        <span data-clip-link-label>Ver no YouTube</span></a>
+                </div>
+
+                <!-- Lista de clipes: clicar troca o vídeo do player (o mais novo fica primeiro) -->
+                <div class="clip-list reveal">
+                    <p class="clip-list-head">Todos os clipes</p>
+                    <ul class="clip-items">
+                        <li>
+                            <button type="button" class="clip-item is-active" aria-pressed="true"
+                                data-video="7rGM6asB2VA"
+                                data-thumb="https://i.ytimg.com/vi/7rGM6asB2VA/maxresdefault.jpg"
+                                data-link="https://www.youtube.com/watch?v=7rGM6asB2VA"
+                                data-link-label="Ver no YouTube">
+                                <span class="clip-thumb">
+                                    <img src="https://i.ytimg.com/vi/7rGM6asB2VA/mqdefault.jpg" width="320"
+                                        height="180" loading="lazy" decoding="async" alt="">
+                                </span>
+                                <span class="clip-item-text">
+                                    <span class="clip-item-title">Sei Que Cê Sente <em>feat. Damyy</em></span>
+                                    <span class="clip-item-meta">Single · 2026</span>
+                                </span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="clip-item" aria-pressed="false"
+                                data-video="6uNOgTUTmpA" data-list="PLcg01xO2JGVzX06rP9KmuHeTxNPzrhW3v"
+                                data-letterbox
+                                data-thumb="https://i.ytimg.com/vi/6uNOgTUTmpA/maxresdefault.jpg"
+                                data-link="https://www.youtube.com/playlist?list=PLcg01xO2JGVzX06rP9KmuHeTxNPzrhW3v"
+                                data-link-label="Álbum completo no YouTube">
+                                <span class="clip-thumb is-letterbox">
+                                    <img src="https://i.ytimg.com/vi/6uNOgTUTmpA/mqdefault.jpg" width="320"
+                                        height="180" loading="lazy" decoding="async" alt="">
+                                </span>
+                                <span class="clip-item-text">
+                                    <span class="clip-item-title">Intro <em>(Início, Meio &amp; Fim)</em></span>
+                                    <span class="clip-item-meta">Álbum · 2025</span>
+                                </span>
+                            </button>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </section>
@@ -527,7 +706,7 @@
         <section id="plataformas" class="section platforms">
             <div class="container">
                 <div class="section-head reveal">
-                    <span class="section-index">(04)</span>
+                    <span class="section-index">(05)</span>
                     <span>Ouça agora nas</span>
                 </div>
 
@@ -642,7 +821,7 @@
     <footer id="contato" class="footer">
         <div class="container">
             <div class="section-head reveal">
-                <span class="section-index">(05)</span>
+                <span class="section-index">(06)</span>
                 <span>Contato</span>
             </div>
 
@@ -673,6 +852,7 @@
                     <ul>
                         <li><a class="link-line" href="#home">Início</a></li>
                         <li><a class="link-line" href="#history">História</a></li>
+                        <li><a class="link-line" href="#singles">Singles</a></li>
                         <li><a class="link-line" href="#albuns">Álbuns</a></li>
                         <li><a class="link-line" href="#clipe">Clipe</a></li>
                         <li><a class="link-line" href="#plataformas">Plataformas</a></li>

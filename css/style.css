@@ -774,7 +774,7 @@ body.is-loaded .hero-media {
     overflow: hidden;
     background:
         linear-gradient(rgba(19, 16, 17, 0.45), rgba(19, 16, 17, 0.45)),
-        url(../img/albuns/bg-papel.jpg) center / cover no-repeat,
+        url(../img/albuns/bg-album.jpg) center / cover no-repeat,
         var(--night-2);
 }
 
